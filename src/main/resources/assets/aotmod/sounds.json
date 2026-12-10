@@ -1,0 +1,23 @@
+{
+  "titan_transform": {
+    "sounds": ["aotmod:ses1", "aotmod:ses7"]
+  },
+  "odm_hook_fire": {
+    "sounds": ["aotmod:ses2"]
+  },
+  "founding_activate": {
+    "sounds": ["aotmod:ses3"]
+  },
+  "attack_titan_roar": {
+    "sounds": ["aotmod:ses4", "aotmod:ses9"]
+  },
+  "hardening_crystal": {
+    "sounds": ["aotmod:ses5"]
+  },
+  "pure_titan_roar": {
+    "sounds": ["aotmod:ses6"]
+  },
+  "colossal_betrayal_theme": {
+    "sounds": ["aotmod:ses8"]
+  }
+}

@@ -1,0 +1,1 @@
+Attigin 9 ses dosyasini bu klasore ses1.mp3, ses2.mp3 ... ses9.mp3 olarak koy.

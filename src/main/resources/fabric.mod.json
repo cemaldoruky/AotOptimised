@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "aotmod",
+  "version": "${version}",
+  "name": "Attack on Titan: ODM & 9 Titans v3.1 (Low-Spec Optimized)",
+  "description": "WASD-friendly ODM Gear, Momentum Nape Cuts, 3D Titan Shifters, Pure/Abnormal Titans, Paradis Walls, and Auto Low-Spec Optimization.",
+  "authors": ["Doruk"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.doruk.aotmod.AotMod"
+    ],
+    "client": [
+      "com.doruk.aotmod.AotModClient"
+    ]
+  },
+  "mixins": [
+    "aotmod.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
