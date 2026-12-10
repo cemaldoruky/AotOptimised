@@ -8,7 +8,7 @@ import net.minecraft.client.gui.DrawContext;
 
 public class TitanHudOverlay implements HudRenderCallback {
     @Override
-    public void onRenderHud(DrawContext drawContext, float tickDelta) {
+    public void onHudRender(DrawContext drawContext, float tickDelta) {
         MinecraftClient client = MinecraftClient.getInstance();
         if (client.player == null) return;
 
