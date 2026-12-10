@@ -18,7 +18,7 @@ public class AotModClient implements ClientModInitializer {
         AotNetworking.registerClientPackets();
         EntityRendererRegistry.register(ModEntities.PURE_TITAN, TitanEntityRenderer::new);
         EntityRendererRegistry.register(ModEntities.ABNORMAL_TITAN, TitanEntityRenderer::new);
-        HudRenderCallback.register(new TitanHudOverlay());
+        HudRenderCallback.EVENT.register(new TitanHudOverlay());
 
         ClientTickEvents.END_CLIENT_TICK.register(PerformanceOptimizer::tick);
     }
