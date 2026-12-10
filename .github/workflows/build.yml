@@ -1,0 +1,44 @@
+name: Build AOT Mod v3.1 (Fabric 1.20.1)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Convert Raw Sounds to OGG (if present)
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          mkdir -p src/main/resources/assets/aotmod/sounds
+          if [ -d "raw_sounds" ]; then
+            for f in raw_sounds/*; do
+              [ -e "$f" ] || continue
+              base=$(basename "$f")
+              name="${base%.*}"
+              ffmpeg -y -i "$f" -c:a libvorbis -ar 44100 -q:a 4 "src/main/resources/assets/aotmod/sounds/${name}.ogg"
+            done
+          fi
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.8'
+
+      - name: Build Mod JAR
+        run: gradle build --no-daemon
+
+      - name: Upload Mod Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aot-odm-titans-mod-3.1.0
+          path: build/libs/aot-odm-titans-mod-3.1.0.jar
