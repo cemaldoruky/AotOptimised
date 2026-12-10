@@ -24,7 +24,10 @@ public class PureTitanEntity extends HostileEntity {
 
     public PureTitanEntity(EntityType<? extends HostileEntity> entityType, World world) {
         super(entityType, world);
-        this.setStepHeight(2.5f);
+        @Override
+public float getStepHeight() {
+    return 2.5f;
+}
     }
 
     public static DefaultAttributeContainer.Builder createTitanAttributes() {
